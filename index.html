@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pedacinho do Céu – Brownies Artesanais</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --rosa:      #f9c8d9;
+      --rosa-mid:  #f4a7c0;
+      --rosa-deep: #e07d9e;
+      --azul:      #b8d9f5;
+      --azul-mid:  #7db8e8;
+      --azul-deep: #4a90c4;
+      --creme:     #fff8f4;
+      --marrom:    #5c3a1e;
+      --marrom-l:  #8b5e3c;
+      --branco:    #ffffff;
+      --sombra:    0 4px 24px rgba(92,58,30,.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--creme);
+      color: var(--marrom);
+      overflow-x: hidden;
+    }
+
+    /* ─── HERO ─────────────────────────────────────── */
+    header {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1.5rem 4rem;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 30%, rgba(249,200,217,.7) 0%, transparent 70%),
+        radial-gradient(ellipse 70% 55% at 80% 70%, rgba(184,217,245,.65) 0%, transparent 65%),
+        var(--creme);
+      z-index: 0;
+    }
+
+    /* Floating blobs */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(48px);
+      opacity: .45;
+      animation: drift 8s ease-in-out infinite alternate;
+    }
+    .blob-1 { width: 340px; height: 340px; background: var(--rosa-mid); top: -60px; left: -80px; animation-duration: 9s; }
+    .blob-2 { width: 260px; height: 260px; background: var(--azul); top: 30%; right: -60px; animation-duration: 11s; animation-delay: -3s; }
+    .blob-3 { width: 200px; height: 200px; background: var(--rosa); bottom: 60px; left: 20%; animation-duration: 7s; animation-delay: -1s; }
+
+    @keyframes drift {
+      from { transform: translateY(0) scale(1); }
+      to   { transform: translateY(-30px) scale(1.06); }
+    }
+
+    .hero-inner { position: relative; z-index: 1; }
+
+    .logo-wrap { margin-bottom: 1.2rem; }
+    .logo-emoji { font-size: 3.5rem; animation: float 3s ease-in-out infinite; display: block; }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-10px); }
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 8vw, 5.2rem);
+      line-height: 1.1;
+      color: var(--marrom);
+      letter-spacing: -.02em;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--rosa-deep);
+    }
+
+    .hero-sub {
+      margin-top: .8rem;
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--marrom-l);
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: .85rem 2.4rem;
+      background: linear-gradient(135deg, var(--rosa-deep), var(--azul-deep));
+      color: #fff;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(74,144,196,.35);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(74,144,196,.45); }
+
+    .scroll-hint {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      font-size: .8rem; color: var(--marrom-l); letter-spacing: .08em;
+      animation: bounce 2s ease-in-out infinite;
+      z-index: 1;
+    }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+    /* ─── SECTION WRAPPER ───────────────────────────── */
+    section { padding: 5rem 1.5rem; }
+    .container { max-width: 900px; margin: 0 auto; }
+
+    .section-label {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--azul-deep);
+      margin-bottom: .5rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      color: var(--marrom);
+      margin-bottom: 2.5rem;
+      line-height: 1.2;
+    }
+
+    /* ─── SABORES ───────────────────────────────────── */
+    #sabores { background: var(--branco); }
+
+    .flavors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .flavor-card {
+      border-radius: 20px;
+      padding: 2rem 1.8rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--sombra);
+      transition: transform .25s, box-shadow .25s;
+      cursor: default;
+    }
+    .flavor-card:hover { transform: translateY(-6px); box-shadow: 0 12px 36px rgba(92,58,30,.18); }
+
+    .flavor-card.ninho  { background: linear-gradient(145deg, #fff4e6, #fde8cc); }
+    .flavor-card.choco  { background: linear-gradient(145deg, #f9e5f0, #f4c9dc); }
+
+    .flavor-card::after {
+      content: '';
+      position: absolute;
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      bottom: -40px; right: -30px;
+      opacity: .18;
+    }
+    .flavor-card.ninho::after  { background: #e09a30; }
+    .flavor-card.choco::after  { background: var(--rosa-deep); }
+
+    .flavor-emoji { font-size: 2.8rem; margin-bottom: .8rem; display: block; }
+
+    .flavor-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--marrom);
+      margin-bottom: .4rem;
+    }
+    .flavor-desc { font-size: .95rem; color: var(--marrom-l); line-height: 1.6; }
+
+    .flavor-price {
+      display: inline-block;
+      margin-top: 1.2rem;
+      background: var(--marrom);
+      color: #fff;
+      font-size: .95rem;
+      font-weight: 700;
+      padding: .4rem 1.1rem;
+      border-radius: 999px;
+    }
+
+    /* ─── PEDIDO ─────────────────────────────────────── */
+    #pedido {
+      background:
+        radial-gradient(ellipse 70% 60% at 10% 50%, rgba(249,200,217,.35) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 55% at 90% 40%, rgba(184,217,245,.4) 0%, transparent 60%),
+        var(--creme);
+    }
+
+    .order-box {
+      background: var(--branco);
+      border-radius: 24px;
+      box-shadow: var(--sombra);
+      padding: 2.5rem 2rem;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media(max-width:560px){ .form-row { grid-template-columns: 1fr; } }
+
+    .field { display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1rem; }
+    .field label { font-size: .85rem; font-weight: 700; color: var(--marrom); }
+    .field input, .field select, .field textarea {
+      padding: .75rem 1rem;
+      border: 1.5px solid var(--rosa-mid);
+      border-radius: 12px;
+      font-family: 'Nunito', sans-serif;
+      font-size: .95rem;
+      color: var(--marrom);
+      background: #fff;
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--azul-deep);
+      box-shadow: 0 0 0 3px rgba(74,144,196,.15);
+    }
+    .field textarea { resize: vertical; min-height: 80px; }
+
+    .qty-row { display: flex; align-items: center; gap: .8rem; }
+    .qty-btn {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--rosa-mid);
+      background: var(--rosa);
+      color: var(--marrom);
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s;
+      line-height: 1;
+    }
+    .qty-btn:hover { background: var(--rosa-mid); }
+    .qty-val { font-size: 1.1rem; font-weight: 700; min-width: 24px; text-align: center; }
+
+    .pay-options { display: flex; gap: .8rem; flex-wrap: wrap; }
+    .pay-opt {
+      flex: 1; min-width: 120px;
+      padding: .8rem 1rem;
+      border: 1.5px solid var(--rosa-mid);
+      border-radius: 12px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: .9rem;
+      background: #fff;
+      color: var(--marrom);
+      transition: all .2s;
+    }
+    .pay-opt:hover, .pay-opt.active {
+      background: var(--azul);
+      border-color: var(--azul-deep);
+      color: var(--marrom);
+    }
+
+    .total-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, var(--rosa), var(--azul));
+      border-radius: 14px;
+      padding: 1rem 1.5rem;
+      margin: 1.5rem 0 1rem;
+    }
+    .total-bar .label { font-weight: 700; font-size: .95rem; }
+    .total-bar .value { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; }
+
+    .whatsapp-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-wpp {
+      flex: 1;
+      display: flex; align-items: center; justify-content: center; gap: .5rem;
+      padding: .9rem 1.5rem;
+      border-radius: 999px;
+      font-family: 'Nunito', sans-serif;
+      font-size: .9rem;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-wpp.g1 { background: linear-gradient(135deg,#25D366,#128C7E); box-shadow: 0 4px 16px rgba(37,211,102,.3); }
+    .btn-wpp.g2 { background: linear-gradient(135deg,#128C7E,#075E54); box-shadow: 0 4px 16px rgba(7,94,84,.3); }
+    .btn-wpp:hover { transform: translateY(-2px); }
+
+    .wpp-icon { width: 20px; height: 20px; fill: #fff; flex-shrink: 0; }
+
+    /* ─── PAGAMENTO ─────────────────────────────────── */
+    #pagamento { background: var(--branco); }
+
+    .pay-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 1.2rem; }
+    .pay-card {
+      border-radius: 18px;
+      padding: 1.8rem 1.5rem;
+      display: flex; flex-direction: column; align-items: center; gap: .8rem;
+      text-align: center;
+    }
+    .pay-card.pix   { background: linear-gradient(145deg,#e8f5e9,#c8e6c9); }
+    .pay-card.dinheiro { background: linear-gradient(145deg,#fff8e1,#ffecb3); }
+    .pay-card .pay-ico { font-size: 2.5rem; }
+    .pay-card .pay-title { font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--marrom); }
+    .pay-card .pay-info { font-size:.9rem; color:var(--marrom-l); line-height:1.6; }
+
+    /* ─── ENDEREÇO ───────────────────────────────────── */
+    #endereco {
+      background:
+        radial-gradient(ellipse 60% 70% at 85% 20%, rgba(184,217,245,.4) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 60% at 15% 80%, rgba(249,200,217,.3) 0%, transparent 55%),
+        var(--creme);
+    }
+
+    .address-card {
+      background: var(--branco);
+      border-radius: 24px;
+      box-shadow: var(--sombra);
+      padding: 2.5rem 2rem;
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+
+    .address-info { flex: 1; min-width: 200px; }
+    .address-info h3 { font-family:'Playfair Display',serif; font-size:1.4rem; margin-bottom:1rem; }
+    .address-line { display:flex; gap:.6rem; align-items:flex-start; margin-bottom:.7rem; font-size:.95rem; color:var(--marrom-l); }
+    .address-line span:first-child { font-size:1.2rem; }
+
+    .contact-nums { margin-top:1.5rem; }
+    .contact-nums h4 { font-weight:700; font-size:.85rem; text-transform:uppercase; letter-spacing:.1em; color:var(--azul-deep); margin-bottom:.8rem; }
+    .wpp-num-link {
+      display:flex; align-items:center; gap:.6rem;
+      padding:.6rem 1rem;
+      border:1.5px solid var(--rosa-mid);
+      border-radius:12px;
+      text-decoration:none;
+      color:var(--marrom);
+      font-weight:600;
+      font-size:.9rem;
+      margin-bottom:.5rem;
+      transition:background .2s, border-color .2s;
+      background:#fff;
+    }
+    .wpp-num-link:hover { background:var(--rosa); border-color:var(--rosa-deep); }
+
+    /* ─── FOOTER ─────────────────────────────────────── */
+    footer {
+      text-align:center;
+      padding:2rem 1rem;
+      background:var(--marrom);
+      color:rgba(255,255,255,.7);
+      font-size:.85rem;
+    }
+    footer strong { color:#fff; font-family:'Playfair Display',serif; font-size:1rem; }
+
+    /* ─── NAV ─────────────────────────────────────────── */
+    nav {
+      position:fixed; top:0; left:0; right:0;
+      z-index:100;
+      padding:.7rem 1.5rem;
+      display:flex; align-items:center; justify-content:space-between;
+      backdrop-filter:blur(12px);
+      background:rgba(255,248,244,.82);
+      border-bottom:1px solid rgba(249,200,217,.4);
+      transition:box-shadow .3s;
+    }
+    nav.scrolled { box-shadow:0 2px 16px rgba(92,58,30,.1); }
+    .nav-logo { font-family:'Playfair Display',serif; font-size:1.15rem; color:var(--marrom); text-decoration:none; }
+    .nav-links { display:flex; gap:1.4rem; }
+    .nav-links a { text-decoration:none; color:var(--marrom-l); font-size:.88rem; font-weight:600; transition:color .2s; }
+    .nav-links a:hover { color:var(--rosa-deep); }
+    @media(max-width:480px){ .nav-links { gap:.8rem; font-size:.78rem; } }
+
+    /* ─── TOAST ──────────────────────────────────────── */
+    #toast {
+      position:fixed; bottom:2rem; left:50%; transform:translateX(-50%) translateY(20px);
+      background:var(--marrom); color:#fff;
+      padding:.75rem 1.5rem; border-radius:999px;
+      font-size:.9rem; font-weight:600;
+      opacity:0; transition:opacity .3s, transform .3s;
+      pointer-events:none; z-index:999; white-space:nowrap;
+    }
+    #toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="#">🍫 Pedacinho do Céu</a>
+  <div class="nav-links">
+    <a href="#sabores">Sabores</a>
+    <a href="#pedido">Pedir</a>
+    <a href="#pagamento">Pagamento</a>
+    <a href="#endereco">Contato</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="hero-inner">
+    <div class="logo-wrap">
+      <span class="logo-emoji">🍫</span>
+    </div>
+    <h1><em>Pedacinho</em><br>do Céu</h1>
+    <p class="hero-sub">Brownies artesanais feitos com amor 💕</p>
+    <a href="#pedido" class="btn-primary">Fazer meu pedido</a>
+  </div>
+  <div class="scroll-hint">↓ &nbsp;scroll</div>
+</header>
+
+<!-- SABORES -->
+<section id="sabores">
+  <div class="container">
+    <div class="section-label">Nosso cardápio</div>
+    <h2 class="section-title">Escolha o seu sabor</h2>
+    <div class="flavors-grid">
+      <div class="flavor-card ninho">
+        <span class="flavor-emoji">🥛</span>
+        <div class="flavor-name">Ninho</div>
+        <p class="flavor-desc">Brownie macio com recheio cremoso de leite Ninho. Uma explosão de sabor em cada mordida!</p>
+        <span class="flavor-price">R$ 6,00 a unidade</span>
+      </div>
+      <div class="flavor-card choco">
+        <span class="flavor-emoji">🍫</span>
+        <div class="flavor-name">Chocolate</div>
+        <p class="flavor-desc">Brownie intenso com recheio de chocolate cremoso. Para os verdadeiros apaixonados pelo cacau.</p>
+        <span class="flavor-price">R$ 6,00 a unidade</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PEDIDO -->
+<section id="pedido">
+  <div class="container">
+    <div class="section-label">Faça seu pedido</div>
+    <h2 class="section-title">Monte o seu pedido</h2>
+    <div class="order-box">
+
+      <div class="form-row">
+        <div class="field">
+          <label>Seu nome *</label>
+          <input type="text" id="nome" placeholder="Como podemos te chamar?" />
+        </div>
+        <div class="field">
+          <label>Seu WhatsApp *</label>
+          <input type="tel" id="telefone" placeholder="(33) 99999-0000" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label>🥛 Qtd. Ninho</label>
+          <div class="qty-row">
+            <button class="qty-btn" onclick="changeQty('ninho',-1)">−</button>
+            <span class="qty-val" id="qty-ninho">0</span>
+            <button class="qty-btn" onclick="changeQty('ninho',1)">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>🍫 Qtd. Chocolate</label>
+          <div class="qty-row">
+            <button class="qty-btn" onclick="changeQty('choco',-1)">−</button>
+            <span class="qty-val" id="qty-choco">0</span>
+            <button class="qty-btn" onclick="changeQty('choco',1)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Endereço de entrega *</label>
+        <input type="text" id="endereco-input" placeholder="Rua, número, bairro, cidade..." />
+      </div>
+
+      <div class="field">
+        <label>Forma de pagamento *</label>
+        <div class="pay-options">
+          <div class="pay-opt" id="opt-pix" onclick="selectPay('PIX')">💳 PIX</div>
+          <div class="pay-opt" id="opt-dinheiro" onclick="selectPay('Dinheiro')">💵 Dinheiro</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Observações (opcional)</label>
+        <textarea id="obs" placeholder="Alguma observação especial sobre o pedido?"></textarea>
+      </div>
+
+      <div class="total-bar">
+        <span class="label">Total do pedido</span>
+        <span class="value" id="total-val">R$ 0,00</span>
+      </div>
+
+      <div class="whatsapp-btns">
+        <button class="btn-wpp g1" onclick="enviarPedido(1)">
+          <svg class="wpp-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Pedir via WhatsApp 1
+        </button>
+        <button class="btn-wpp g2" onclick="enviarPedido(2)">
+          <svg class="wpp-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Pedir via WhatsApp 2
+        </button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PAGAMENTO -->
+<section id="pagamento">
+  <div class="container">
+    <div class="section-label">Formas de pagamento</div>
+    <h2 class="section-title">Como você prefere pagar?</h2>
+    <div class="pay-cards">
+      <div class="pay-card pix">
+        <span class="pay-ico">💳</span>
+        <div class="pay-title">PIX</div>
+        <p class="pay-info">Rápido, prático e seguro. Envie o comprovante pelo WhatsApp após o pedido.</p>
+      </div>
+      <div class="pay-card dinheiro">
+        <span class="pay-ico">💵</span>
+        <div class="pay-title">Dinheiro</div>
+        <p class="pay-info">Pague na entrega em dinheiro. Informe se precisar de troco no campo de observações.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENDEREÇO E CONTATO -->
+<section id="endereco">
+  <div class="container">
+    <div class="section-label">Onde estamos</div>
+    <h2 class="section-title">Endereço &amp; Contato</h2>
+    <div class="address-card">
+      <div class="address-info">
+        <h3>Pedacinho do Céu 🍫</h3>
+        <div class="address-line">
+          <span>📍</span>
+          <span>Informe seu endereço no pedido para calcularmos a entrega na sua região.</span>
+        </div>
+        <div class="address-line">
+          <span>⏰</span>
+          <span>Seg. a Sáb. das 8h às 20h<br>Dom. das 9h às 17h</span>
+        </div>
+        <div class="address-line">
+          <span>🚚</span>
+          <span>Entrega disponível — combinar taxa pelo WhatsApp.</span>
+        </div>
+
+        <div class="contact-nums">
+          <h4>Fale conosco no WhatsApp</h4>
+          <a class="wpp-num-link" href="https://wa.me/5533998670934" target="_blank">
+            <svg style="width:18px;height:18px;fill:#25D366;flex-shrink:0" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            (33) 99867-0934
+          </a>
+          <a class="wpp-num-link" href="https://wa.me/5533997321231" target="_blank">
+            <svg style="width:18px;height:18px;fill:#25D366;flex-shrink:0" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            (33) 99732-1231
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Pedacinho do Céu</strong><br>
+  <span>Brownies artesanais feitos com amor 💕 &nbsp;·&nbsp; PIX ou Dinheiro &nbsp;·&nbsp; WhatsApp: (33) 99867-0934</span>
+</footer>
+
+<!-- TOAST -->
+<div id="toast">✅ Pedido enviado! Aguarde nossa resposta.</div>
+
+<script>
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', scrollY > 30);
+  });
+
+  // Quantities
+  const qty = { ninho: 0, choco: 0 };
+
+  function changeQty(tipo, delta) {
+    qty[tipo] = Math.max(0, qty[tipo] + delta);
+    document.getElementById('qty-' + tipo).textContent = qty[tipo];
+    updateTotal();
+  }
+
+  function updateTotal() {
+    const total = (qty.ninho + qty.choco) * 6;
+    document.getElementById('total-val').textContent =
+      'R$ ' + total.toFixed(2).replace('.', ',');
+  }
+
+  // Payment select
+  let pagamento = '';
+  function selectPay(tipo) {
+    pagamento = tipo;
+    document.getElementById('opt-pix').classList.toggle('active', tipo === 'PIX');
+    document.getElementById('opt-dinheiro').classList.toggle('active', tipo === 'Dinheiro');
+  }
+
+  // Build WhatsApp message and open
+  const wppNums = ['5533998670934', '5533997321231'];
+
+  function enviarPedido(num) {
+    const nome = document.getElementById('nome').value.trim();
+    const tel  = document.getElementById('telefone').value.trim();
+    const end  = document.getElementById('endereco-input').value.trim();
+    const obs  = document.getElementById('obs').value.trim();
+
+    if (!nome) { alert('Por favor, informe seu nome.'); return; }
+    if (!tel)  { alert('Por favor, informe seu WhatsApp.'); return; }
+    if (qty.ninho + qty.choco === 0) { alert('Selecione ao menos 1 brownie 🍫'); return; }
+    if (!end)  { alert('Por favor, informe o endereço de entrega.'); return; }
+    if (!pagamento) { alert('Selecione uma forma de pagamento.'); return; }
+
+    const total = (qty.ninho + qty.choco) * 6;
+
+    let msg = `🍫 *Pedido — Pedacinho do Céu*\n\n`;
+    msg += `👤 *Nome:* ${nome}\n`;
+    msg += `📱 *Contato:* ${tel}\n\n`;
+    msg += `*🛍 Itens:*\n`;
+    if (qty.ninho > 0) msg += `  • Brownie Ninho x${qty.ninho} — R$ ${(qty.ninho*6).toFixed(2).replace('.',',')}\n`;
+    if (qty.choco > 0) msg += `  • Brownie Chocolate x${qty.choco} — R$ ${(qty.choco*6).toFixed(2).replace('.',',')}\n`;
+    msg += `\n💰 *Total:* R$ ${total.toFixed(2).replace('.',',')}\n`;
+    msg += `💳 *Pagamento:* ${pagamento}\n\n`;
+    msg += `📍 *Endereço de entrega:*\n${end}\n`;
+    if (obs) msg += `\n📝 *Obs:* ${obs}`;
+
+    const url = `https://wa.me/${wppNums[num-1]}?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+
+    // Show toast
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3500);
+  }
+</script>
+</body>
+</html>
